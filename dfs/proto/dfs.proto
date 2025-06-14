@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+option go_package = '/proto';
+
+package dfs;
+
+service DFS {
+    rpc UploadFile (UploadFileRequest) returns (UploadFileResponse);
+    rpc DownloadFile (DownloadFileRequest) returns (DownloadFileResponse);
+    rpc ListFiles (ListFilesRequest) returns (ListFilesResponse);
+}
+
+message UploadFileRequest {
+  string filename = 1;
+  bytes data = 2;
+}
+
+message UploadFileResponse {
+  string file_id = 1;
+}
+
+message DownloadFileRequest {
+  string file_id = 1;
+}
+
+message DownloadFileResponse {
+  string filename = 1;
+  bytes data = 2;
+}
+
+message ListFilesRequest {}
+
+message ListFilesResponse {
+  repeated FileInfo files = 1;
+}
+
+message FileInfo {
+  string file_id = 1;
+  string filename = 2;
+}
