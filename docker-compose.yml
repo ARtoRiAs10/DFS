@@ -1,0 +1,10 @@
+services:
+  worker:
+    build: {context: ., dockerfile: Dockerfile.worker}
+    ports: ["50052:50052"]
+    environment: {WORKER_ADDR: ":50052"}
+  master:
+    build: {context: ., dockerfile: Dockerfile.master}
+    ports: ["50051:50051"]
+    environment: {MASTER_ADDR: ":50051", WORKER_ADDR: "worker:50052"}
+    depends_on: [worker]

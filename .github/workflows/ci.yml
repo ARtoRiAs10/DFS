@@ -1,0 +1,17 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version: "1.24", cache: true}
+      - run: gofmt -l . | tee /tmp/fmt.txt && test ! -s /tmp/fmt.txt
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go test -run=NONE -bench=. -benchtime=20x ./internal/master/
+      - run: docker build -f Dockerfile.master -t dfs-master:test . && docker build -f Dockerfile.worker -t dfs-worker:test .

@@ -1,0 +1,4 @@
+/dfs-master
+/dfs-worker
+*.test
+.env
