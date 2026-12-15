@@ -8,7 +8,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with: {go-version: "1.24", cache: true}
       - run: gofmt -l . | tee /tmp/fmt.txt && test ! -s /tmp/fmt.txt
       - run: go vet ./...
